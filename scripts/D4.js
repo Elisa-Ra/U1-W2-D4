@@ -70,13 +70,15 @@ console.log(boundary(400));
 const epify = function (stringa) {
   newString = "EPICODE".concat(stringa);
 
-  if (stringa === "EPICODE") {
+  if (stringa.startsWith("EPICODE") === "EPICODE") {
+    // controllo se la stringa inizia con "EPICODE"
+
     newString = stringa;
   }
   return newString;
 };
 
-console.log(epify("EPICODE"));
+console.log(epify("yeah"));
 
 /* ESERCIZIO 6
  Scrivi una funzione di nome "check3and7" che accetta un numero positivo come parametro. La funzione deve controllare che il parametro sia un multiplo di 3 o di 7. (Suggerimento: usa l'operatore modulo)
@@ -84,8 +86,12 @@ console.log(epify("EPICODE"));
 
 const check3and7 = function (n_positive) {
   let check = false;
-  if (n_positive % 3 === 0 || n_positive % 7 === 0) {
-    check = true;
+  if (typeof n_positive !== "number" || n_positive < 0) {
+    return "ERROR";
+  } else {
+    if (n_positive % 3 === 0 || n_positive % 7 === 0) {
+      check = true;
+    }
   }
   return check;
 };
